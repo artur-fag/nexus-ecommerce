@@ -1,4 +1,5 @@
 ﻿using Catalog.Domain.Abstractions;
+using Catalog.Domain.Exceptions;
 using Catalog.Domain.ValueObjects;
 
 
@@ -23,20 +24,20 @@ public class Product : Entity
     {
         if (string.IsNullOrEmpty(name))
         { 
-            throw new ArgumentNullException("o nome é OBRIGATÓRIO", nameof(name));
+            throw new DomainException("o nome é OBRIGATÓRIO");
         }
 
         ArgumentNullException.ThrowIfNull(price);
 
          if (price.Amount <= 0)
         {
-            throw new ArgumentException("O preço precisa se maior que zero", nameof(price));
+            throw new DomainException("O preço precisa se maior que zero");
         }
 
         if (categoryId == Guid.Empty) 
         {
-            throw new ArgumentException
-                ("A categoria é obrigatória!", nameof(categoryId));
+            throw new DomainException
+                ("A categoria é obrigatória!");
         }
 
       
@@ -48,11 +49,11 @@ public class Product : Entity
         
     }
 
-    public void UpdatePrince(Money price)
+    public void UpdatePrice(Money price)
     {
         ArgumentNullException.ThrowIfNull(price);
         if (price.Amount <= 0)
-            throw new ArgumentException("o valor temque ser maior que zero");
+            throw new DomainException("o valor tem que ser maior que zero");
 
         Price = price;
         MarkAsUpdated();
@@ -62,8 +63,7 @@ public class Product : Entity
     {
         if (categoryId == Guid.Empty) 
         {
-            throw new ArgumentException("A categoria é obgrigatória!",
-                nameof(categoryId));
+            throw new DomainException("A categoria é obgrigatória.");
         }
 
         Categoryid = categoryId;
