@@ -1,23 +1,20 @@
-﻿
+﻿using Catalog.Domain.Abstractions;
 
 namespace Catalog.Domain.Entities;
 
-public class Category
+public class Category : Entity
 {
-    public Guid Id { get; private set; }
+   
     public string Name { get; private set; }
     public string Description { get; private set; }
     public bool IsActive { get; private set; }
-    public DateTime CreatedAt { get; private set; }
-    public DateTime? UpdateAt { get; private set; }
-
-
+    
     public Category(string name, string description)
     {
         if (string.IsNullOrEmpty(name))
             throw new ArgumentException("O nome da categoria é Obrigatório");
     
-        Id = Guid.NewGuid();
+        
         Name = name;
         Description = description;
         IsActive = true;
@@ -32,20 +29,20 @@ public class Category
 
         Name = name;
         Description= description;
-        UpdateAt = DateTime.Now;
+        MarkAsUpdated();
     
     }
 
     public void Activate()
     {
         IsActive = true;
-        UpdateAt = DateTime.UtcNow;
+       MarkAsUpdated() ;
     }
 
     public void Deactivate()
     {
         IsActive = false;
-        UpdateAt = DateTime.UtcNow;
+        MarkAsUpdated();
     }
 
 
