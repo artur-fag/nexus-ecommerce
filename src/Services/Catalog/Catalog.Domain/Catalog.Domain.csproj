@@ -10,8 +10,6 @@
     <Folder Include="Dependencies\" />
     <Folder Include="Enums\" />
     <Folder Include="Events\" />
-    <Folder Include="Exceptions\" />
-    <Folder Include="Abstractions\" />
   </ItemGroup>
 
 </Project>

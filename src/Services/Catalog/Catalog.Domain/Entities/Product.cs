@@ -22,23 +22,10 @@ public class Product : Entity
                     Money price,
                     Guid categoryId)
     {
-        if (string.IsNullOrEmpty(name))
-        { 
-            throw new DomainException("o nome é OBRIGATÓRIO");
-        }
+       ValidateName(name);
+       ValidatePrice(price);
+       ValidateCategory(categoryId);
 
-        ArgumentNullException.ThrowIfNull(price);
-
-         if (price.Amount <= 0)
-        {
-            throw new DomainException("O preço precisa se maior que zero");
-        }
-
-        if (categoryId == Guid.Empty) 
-        {
-            throw new DomainException
-                ("A categoria é obrigatória!");
-        }
 
       
         Name = name;
@@ -51,20 +38,15 @@ public class Product : Entity
 
     public void UpdatePrice(Money price)
     {
-        ArgumentNullException.ThrowIfNull(price);
-        if (price.Amount <= 0)
-            throw new DomainException("o valor tem que ser maior que zero");
-
+        ValidatePrice(Price);
+        
         Price = price;
         MarkAsUpdated();
     }
 
     public void ChangeCategory(Guid categoryId)
     {
-        if (categoryId == Guid.Empty) 
-        {
-            throw new DomainException("A categoria é obgrigatória.");
-        }
+        ValidateCategory(categoryId);
 
         Categoryid = categoryId;
         MarkAsUpdated();
@@ -83,6 +65,30 @@ public class Product : Entity
 
     }
 
+    private static void ValidateName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new DomainException("O nome é obr5igatório");
+        }
+    }
+
+    private static void ValidateCategory(Guid categoryId)
+    {
+        if (categoryId == Guid.Empty)
+        {
+
+            throw new DomainException("A categoria é obrigatório"); 
+        }
+    }
+
+    private static void ValidatePrice(Money price)
+    {
+        if (price.Amount <= 0)
+        {
+            throw new DomainException("O pr4eço deve ser maior que zero");
+        }
+    }
 
 
 }

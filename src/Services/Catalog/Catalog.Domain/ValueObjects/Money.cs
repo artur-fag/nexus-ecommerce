@@ -1,5 +1,5 @@
-﻿using System;
-using System.Linq;
+﻿using Catalog.Domain.Exceptions;
+
 namespace Catalog.Domain.ValueObjects;
 
 public sealed record Money
@@ -11,20 +11,20 @@ public sealed record Money
     {
         if (amount < 0)
         {
-            throw new  ArgumentException("O valor não pode ser Negativo", nameof(amount));
+            throw new  DomainException("O valor não pode ser Negativo");
         }
 
         if (string.IsNullOrWhiteSpace(currency))
         {
-            throw new ArgumentException("A moeda é obrigatória", nameof(currency));
+            throw new DomainException("A moeda é obrigatória");
         }
 
             currency = currency.Trim().ToUpperInvariant();
 
        if (currency.Length != 3 ||!currency.All(c => c >= 'A' && c <= 'Z'))
          {
-            throw new ArgumentException(
-                    "A moeda deve possuir três letras", nameof(currency));
+            throw new DomainException(
+                    "A moeda deve possuir três letras");
          }
             Amount = amount;
             Currency = currency;
